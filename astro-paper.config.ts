@@ -3,7 +3,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://arpit.studio",
-    title: "Arpit Studio",
+    title: "Arpit Rastogi",
     description: "Enterprise Architecture, Cloud, Software Engineering and Technology.",
     author: "Arpit Rastogi",
     profile: "https://satna.ing",
@@ -23,7 +23,7 @@ export default defineAstroPaperConfig({
     showBackButton: true,
     editPost: {
       enabled: true,
-      url: "https://github.com/satnaing/astro-paper/edit/main/",
+      url: "https://github.com/arpitr/arpit-studio/edit/main/",
     },
     search: "pagefind",
     toc: true,

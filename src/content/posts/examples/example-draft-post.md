@@ -13,7 +13,6 @@ description:
   incididunt ut labore et dolore magna aliqua. Praesent elementum facilisis leo vel
   fringilla est
 ---
-
 Users cannot see this post because it is in draft.
 
 ## Motivation

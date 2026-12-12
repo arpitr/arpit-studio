@@ -5,13 +5,12 @@ modDatetime: 2026-06-03T00:00:00.000Z
 title: Dynamic OG image generation in AstroPaper blog posts
 slug: dynamic-og-image-generation-in-astropaper-blog-posts
 featured: false
-draft: false
+draft: true
 tags:
   - docs
   - release
 description: New feature in AstroPaper v1.4.0, introducing dynamic OG image generation for blog posts.
 ---
-
 New feature in AstroPaper v1.4.0, introducing dynamic OG image generation for blog posts.
 
 ![Dynamic OG image generation in AstroPaper blog posts](/posts/dynamic-og-image-generation-in-astropaper-blog-posts/index.png)
@@ -50,7 +49,7 @@ Dynamic OG images include _the blog post title_, _author name_, and _site title_
 > [!CAUTION]
 > Titles with non-latin characters won't display properly out of the box. Switch the Google font family to one that covers your writing system, and include **both** `400` and `700` weights — Satori uses separate buffers for regular and bold, so missing either causes mismatched rendering.
 
-```ts file="astro.config.ts"
+```ts
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({

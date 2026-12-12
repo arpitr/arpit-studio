@@ -1,15 +1,14 @@
 ---
-title: Tailwind Typography Plugin
+title: Tailwind Typography Plugin Test
 author: Sat Naing
 pubDatetime: 2022-07-05T02:05:51Z
 featured: false
-draft: false
+draft: true
 tags:
   - TypeScript
   - Astro
 description: "EXAMPLE POST: About Tailwind Typography Plugin and how you can use it effectively."
 ---
-
 > This article is from [TailwindLabs](https://tailwindcss-typography.vercel.app/). I put this article to demonstrate how you can write blog posts/articles using AstroPaper theme.
 
 By default, Tailwind removes all of the default browser styling from paragraphs, headings, lists and more. This ends up being really useful for building application UIs because you spend less time undoing user-agent styles, but when you _really are_ just trying to style some content that came from a rich-text editor in a CMS or a markdown file, it can be surprising and unintuitive.
@@ -99,11 +98,9 @@ When a heading comes after a paragraph, we need a bit more space, like I already
   For some reason I think this looks cool which is unfortunate because it's pretty annoying to get the styles right.
 
   I often have two or three paragraphs in these list items, too, so the hard part is getting the spacing between the paragraphs, list item heading, and separate list items to all make sense. Pretty tough honestly, you could make a strong argument that you just shouldn't write this way.
-
 - **Since this is a list, I need at least two items.**
 
   I explained what I'm doing already in the previous list item, but a list wouldn't be a list if it only had one item, and we really want this to look realistic. That's why I've added this second list item so I actually have something to look at when writing the styles.
-
 - **It's not a bad idea to add a third item either.**
 
   I think it probably would've been fine to just use two items but three is definitely not worse, and since I seem to be having no trouble making up arbitrary things to type, I might as well include it.
@@ -151,18 +148,17 @@ The most annoying thing about lists in Markdown is that `<li>` elements aren't g
 - **For example, here's another nested list.**
 
   But this time with a second paragraph.
+
   - These list items won't have `<p>` tags
   - Because they are only one line each
-
 - **But in this second top-level list item, they will.**
 
   This is especially annoying because of the spacing on this paragraph.
+
   - As you can see here, because I've added a second line, this list item now has a `<p>` tag.
 
     This is the second line I'm talking about by the way.
-
   - Finally here's another list item so it's more like a list.
-
 - A closing list item, but with no nested list, because why not?
 
 And finally a sentence to close off this section.
@@ -172,6 +168,7 @@ And finally a sentence to close off this section.
 I almost forgot to mention links, like [this link to the Tailwind CSS website](https://tailwindcss.com). We almost made them blue but that's so yesterday, so we went with dark gray, feels edgier.
 
 We even included table styles, check it out:
+
 
 | Wrestler                | Origin       | Finisher           |
 | ----------------------- | ------------ | ------------------ |

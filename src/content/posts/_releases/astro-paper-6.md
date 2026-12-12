@@ -2,13 +2,13 @@
 pubDatetime: 2026-05-17T07:15:45.792Z
 title: AstroPaper 6.0
 slug: astro-paper-v6
-featured: true
+featured: false
+draft: true
 ogImage: assets/AstroPaper-v6.png
 tags:
   - release
 description: "AstroPaper v6: a from-scratch rewrite on Astro v6, Tailwind v4, and a new config system."
 ---
-
 AstroPaper v6 is a complete rewrite built on Astro v6, Tailwind CSS v4, and TypeScript v6. This release replaces the legacy `SITE` / `constants.ts` configuration with a single unified config file and introduces several structural improvements across the codebase.
 
 ![AstroPaper v6](assets/AstroPaper-v6.png)
@@ -27,7 +27,7 @@ AstroPaper now ships with Astro v6.3, which includes:
 
 The flat `SITE` object in `src/config.ts` and the separate `constants.ts` file have been replaced by a single `astro-paper.config.ts` at the project root. Use `defineAstroPaperConfig()` for full IntelliSense:
 
-```ts file="astro-paper.config.ts"
+```ts
 import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
@@ -64,7 +64,7 @@ All options — site metadata, pagination, feature flags, social links, and shar
 
 Font configuration has graduated from `experimental.fonts` to a top-level `fonts` key in `astro.config.ts`, matching Astro v6's stable API:
 
-```ts file="astro.config.ts"
+```ts
 export default defineConfig({
   fonts: [
     {
@@ -86,7 +86,7 @@ export default defineConfig({
 
 Blog posts have moved from `src/data/blog/` to `src/content/posts/`, aligning with Astro conventions. A new `pages` collection at `src/content/pages/` covers standalone pages (About, etc.). The `posts` collection uses Astro's `glob()` loader — `defineCollection` with `type: "content"` is no longer used:
 
-```ts file="src/content.config.ts"
+```ts
 const posts = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/posts" }),
   schema: ({ image }) =>
@@ -105,7 +105,7 @@ const posts = defineCollection({
 
 The 5-token color palette from v5 has grown to 7 tokens in `src/styles/theme.css`. Tokens are defined as CSS custom properties and registered to Tailwind v4 via `@theme inline`:
 
-```css file="src/styles/theme.css"
+```css
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -144,7 +144,7 @@ The 5-token color palette from v5 has grown to 7 tokens in `src/styles/theme.css
 
 All UI strings are extracted to `src/i18n/lang/en.ts` with the `UIStrings` interface. Adding a new language requires only a new file in `src/i18n/lang/`:
 
-```ts file="src/i18n/lang/en.ts"
+```ts
 export default {
   nav: { home: "Home", posts: "Posts" /* … */ },
   post: { publishedAt: "Published at" /* … */ },
@@ -162,7 +162,7 @@ All internal links go through `getRelativeLocaleUrl()` and the `withBase.ts` hel
 
 The preferred way to set Google Site Verification is `site.googleVerification` in `astro-paper.config.ts`:
 
-```ts file="astro-paper.config.ts"
+```ts
 export default defineAstroPaperConfig({
   site: {
     // …
@@ -173,7 +173,7 @@ export default defineAstroPaperConfig({
 
 The `PUBLIC_GOOGLE_SITE_VERIFICATION` environment variable is still supported as a fallback for cases where you prefer not to commit the value to the config file.
 
-```bash file=".env"
+```bash
 PUBLIC_GOOGLE_SITE_VERIFICATION=your-google-site-verification-value
 ```
 

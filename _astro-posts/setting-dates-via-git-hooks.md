@@ -4,14 +4,13 @@ pubDatetime: 2024-01-03T20:40:08Z
 modDatetime: 2026-11-01T10:00:00Z
 title: How to use Git Hooks to set Created and Modified Dates
 featured: false
-draft: false
+draft: true
 tags:
   - docs
   - FAQ
 canonicalURL: https://smale.codes/posts/setting-dates-via-git-hooks/
 description: How to use Git Hooks to set your Created and Modified Dates on AstroPaper
 ---
-
 In this post I will explain how to use the pre-commit Git hook to automate the input of the created (`pubDatetime`) and modified (`modDatetime`) in the AstroPaper blog theme frontmatter
 
 ## Have them Everywhere
@@ -140,7 +139,7 @@ To allow Astro to compile the markdown and do its thing, it needs to know what i
 
 AstroPaper already allows the key to be there with no value, so you don't need to change anything:
 
-```ts file=src/content.config.ts
+```ts
 modDatetime: z.date().optional().nullable(),
 ```
 

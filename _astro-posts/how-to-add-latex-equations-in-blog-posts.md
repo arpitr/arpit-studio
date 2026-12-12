@@ -3,11 +3,12 @@ author: Alberto Perdomo
 pubDatetime: 2024-09-08T20:58:52.737Z
 modDatetime: 2026-11-15T10:00:00.000Z
 title: How to add LaTeX Equations in Astro blog posts
+featured: false
+draft: true
 tags:
   - docs
 description: Learn how to add LaTeX equations in Astro blog posts using Markdown, KaTeX, and remark/rehype plugins.
 ---
-
 This document demonstrates how to use LaTeX equations in your Markdown files for AstroPaper. LaTeX is a powerful typesetting system often used for mathematical and scientific documents.
 
 <figure>
@@ -31,10 +32,9 @@ In this section, you will find instructions on how to add support for LaTeX in y
    ```
 
    `rehype-katex` renders equations with KaTeX 0.16, so `katex` is pinned to the same version. This keeps the KaTeX CSS in step 3 in sync with the HTML it styles.
-
 2. Add the plugins to the `unified()` Markdown processor in the Astro config:
 
-   ```ts file=astro.config.ts
+   ```ts
    // ...
    import remarkMath from "remark-math"; // [!code ++]
    import rehypeKatex from "rehype-katex"; // [!code ++]
@@ -54,10 +54,9 @@ In this section, you will find instructions on how to add support for LaTeX in y
      // ...
    });
    ```
-
 3. Import the KaTeX CSS in your custom head file, which renders on every page:
 
-   ```astro file=src/custom/Head.astro
+   ```astro
    ---
    // ...
    import "katex/dist/katex.min.css"; // [!code ++]
@@ -66,10 +65,9 @@ In this section, you will find instructions on how to add support for LaTeX in y
    ```
 
    The CSS and its fonts are bundled with your site at build time, so there's no CDN link to keep up to date.
-
 4. As the last step, give block equations the theme's text color, in the same file. Without it, they keep the Tailwind Typography default color, which is hard to read in dark mode.
 
-   ```astro file=src/custom/Head.astro
+   ```astro
    ---
    // ...
    import "katex/dist/katex.min.css";

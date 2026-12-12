@@ -5,14 +5,13 @@ modDatetime: 2026-11-15T10:00:00Z
 title: How to integrate Giscus comments into AstroPaper
 slug: how-to-integrate-giscus-comments
 featured: false
-draft: false
+draft: true
 tags:
   - astro
   - blog
   - docs
 description: Comment function on a static blog hosted on GitHub Pages with Giscus.
 ---
-
 Hosting a thin static blog on a platform like [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) has numerous advantages, but also takes away some interactivity. Fortunately, [Giscus](https://giscus.app/) exists and offers a way to embed user comments on static sites.
 
 ## How _Giscus_ works
@@ -77,7 +76,7 @@ Simply add that to the source code of the site. _AstroPaper_ renders `src/custom
 
 _AstroPaper_ uses Astro's [client-side routing](https://docs.astro.build/en/guides/view-transitions/), so a script runs only once by default. Add `data-astro-rerun` to the script tag, so the comments load again when you go to another post.
 
-```astro file=src/custom/PostEnd.astro
+```astro
 ---
 // ...
 ---
@@ -107,7 +106,7 @@ pnpm add @giscus/react
 
 Then we create a new `Comments.tsx` React component in `src/components`:
 
-```tsx file=src/components/Comments.tsx
+```tsx
 import Giscus, { type GiscusProps, type Theme } from "@giscus/react";
 import { useEffect, useState } from "react";
 
@@ -162,7 +161,7 @@ The `GISCUS` config at the top of the file holds the values from [giscus.app](ht
 
 To complete the process, add the new Comments component to `src/custom/PostEnd.astro` (replacing the `script` tag from the previous step).
 
-```astro file=src/custom/PostEnd.astro
+```astro
 ---
 // ...
 import Comments from "@/components/Comments"; // [!code ++]
